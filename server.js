@@ -15,8 +15,8 @@ app.use(express.json({ limit: '10mb' }));
 // Serve static files from blog-admin directory
 app.use(express.static(__dirname));
 
-// Path to your React project
-const PROJECT_PATH = path.join(__dirname, '../project');
+// Path to your React project (sibling directory)
+const PROJECT_PATH = path.join(__dirname, '../techwebninja');
 const BLOG_IMAGES_PATH = path.join(PROJECT_PATH, 'public', 'blog');
 const BLOG_JSON_PATH = path.join(PROJECT_PATH, 'public', 'blog-posts.json');
 
