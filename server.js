@@ -152,10 +152,22 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', message: 'Blog Admin API is running' });
 });
 
-app.listen(PORT, () => {
-    console.log(`🚀 Blog Admin API running on http://localhost:${PORT}`);
-    console.log(`📝 Admin Panel: http://localhost:${PORT}/index.html`);
-    console.log(`📁 Project path: ${PROJECT_PATH}`);
-    console.log(`🖼️  Images will be saved to: ${BLOG_IMAGES_PATH}`);
-    console.log(`📝 Posts will be saved to: ${BLOG_JSON_PATH}`);
-});
+// Smart port selection - tries PORT, then finds next available
+const startServer = (port) => {
+    const server = app.listen(port, () => {
+        console.log(`🚀 Blog Admin API running on http://localhost:${port}`);
+        console.log(`📝 Admin Panel: http://localhost:${port}/index.html`);
+        console.log(`📁 Project path: ${PROJECT_PATH}`);
+        console.log(`🖼️  Images will be saved to: ${BLOG_IMAGES_PATH}`);
+        console.log(`📝 Posts will be saved to: ${BLOG_JSON_PATH}`);
+    }).on('error', (err) => {
+        if (err.code === 'EADDRINUSE') {
+            console.log(`⚠️  Port ${port} is busy, trying ${port + 1}...`);
+            startServer(port + 1);
+        } else {
+            console.error('❌ Server error:', err);
+        }
+    });
+};
+
+startServer(PORT);
