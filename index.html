@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Web Ninja - Blog Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>Tech Web Ninja</h1>
+                <p>Blog Admin Panel</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('create', event)">Create New Post</button>
+            <button class="tab-btn" onclick="showTab('list', event)">All Posts</button>
+            <button class="tab-btn" onclick="showTab('settings', event)">Settings</button>
+        </div>
+
+        <!-- Create Post Tab -->
+        <div id="create-tab" class="tab-content active">
+            <h2>Create New Blog Post</h2>
+            
+            <!-- Image Upload - Outside Form -->
+            <div class="form-group" style="background: #1a1a1a; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                <label for="image">Featured Image *</label>
+                <div style="display: flex; gap: 10px; align-items: start;">
+                    <div style="flex: 1;">
+                        <input type="file" id="imageUpload" accept="image/*" style="margin-bottom: 10px;">
+                        <input type="text" id="image" placeholder="/blog/image-name.jpg" readonly required>
+                        <small>Upload image (max 5MB) - will auto-upload to server</small>
+                    </div>
+                    <div id="imagePreview" style="width: 120px; height: 80px; border: 1px solid #333; border-radius: 8px; overflow: hidden; display: none;">
+                        <img id="previewImg" style="width: 100%; height: 100%; object-fit: cover;" />
+                    </div>
+                </div>
+            </div>
+            
+            <form id="blog-form" class="blog-form">
+                <div class="form-group">
+                    <label for="title">Post Title *</label>
+                    <input type="text" id="title" required placeholder="Enter an engaging title">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="slug">URL Slug *</label>
+                        <input type="text" id="slug" required placeholder="url-friendly-slug">
+                        <small>This will be generated automatically from title</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Design">Design</option>
+                            <option value="Business">Business</option>
+                            <option value="Development">Development</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="author">Author *</label>
+                        <select id="author" required>
+                            <option value="">Select Author</option>
+                            <option value="Mustafizur Rahman">Mustafizur Rahman</option>
+                            <option value="Uzair Naseer">Uzair Naseer</option>
+                            <option value="Usman Ghani">Usman Ghani</option>
+                            <option value="Rakib Hossain">Rakib Hossain</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="readTime">Read Time *</label>
+                        <input type="text" id="readTime" required placeholder="5 min read">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="excerpt">Excerpt/Summary *</label>
+                    <textarea id="excerpt" required rows="3" placeholder="Brief summary that appears in blog cards (150-200 characters recommended)"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags (comma separated)</label>
+                    <input type="text" id="tags" placeholder="AI, Marketing, Design">
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Post Content *</label>
+                    <div class="editor-toolbar">
+                        <button type="button" class="editor-btn" onclick="insertFormat('# ', '')">H1</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('## ', '')">H2</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('### ', '')">H3</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('**', '**')">Bold</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('*', '*')">Italic</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('- ', '')">List</button>
+                        <button type="button" class="editor-btn" onclick="insertFormat('[text](url)', '')">Link</button>
+                    </div>
+                    <textarea id="content" required rows="20" placeholder="Write your blog content here...
+
+Use markdown formatting:
+# Main Heading
+## Sub Heading
+### Section Heading
+
+**Bold text**
+*Italic text*
+
+- List item 1
+- List item 2
+
+[Link text](https://example.com)
+"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="previewPost()">Preview</button>
+                    <button type="submit" class="btn btn-primary">Generate Blog Post</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- All Posts Tab -->
+        <div id="list-tab" class="tab-content">
+            <h2>All Blog Posts</h2>
+            <div id="posts-list" class="posts-list">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-tab" class="tab-content">
+            <h2>Settings & Instructions</h2>
+            <div class="settings-content">
+                <div class="instruction-card">
+                    <h3>🚀 One-Click Auto-Deploy Setup</h3>
+                    <ol>
+                        <li><strong>One-Time Setup:</strong> Run <code>npm install</code> in blog-admin folder</li>
+                        <li><strong>Start Server:</strong> Run <code>npm start</code> to start the admin server</li>
+                        <li><strong>Open Admin Panel:</strong> Open <code>index.html</code> in your browser</li>
+                        <li><strong>Create Posts:</strong> Fill form, upload image, click submit</li>
+                        <li><strong>Auto-Deploy:</strong> Post automatically saves, commits & pushes to GitHub!</li>
+                        <li><strong>Live in Seconds:</strong> Vercel detects changes and deploys automatically</li>
+                    </ol>
+                </div>
+
+                <div class="instruction-card">
+                    <h3>📝 How It Works</h3>
+                    <ol>
+                        <li><strong>Upload Image:</strong> Auto-saves to <code>project/public/blog/</code></li>
+                        <li><strong>Submit Form:</strong> Auto-saves to <code>project/public/blog-posts.json</code></li>
+                        <li><strong>Auto Git Commit:</strong> Automatically commits with message</li>
+                        <li><strong>Auto Git Push:</strong> Pushes to your GitHub repository</li>
+                        <li><strong>Vercel Deploys:</strong> GitHub webhook triggers Vercel deployment</li>
+                    </ol>
+                    <p style="margin-top: 15px; color: #10b981;">✅ <strong>No manual file copying, no git commands needed!</strong></p>
+                </div>
+
+                <div class="instruction-card">
+                    <h3>⚡ Quick Start Commands</h3>
+                    <pre style="background: #1a1a1a; padding: 15px; border-radius: 8px; overflow-x: auto;">
+# In blog-admin folder:
+npm install          # One-time setup
+npm start           # Start server (keep running)
+
+# In another terminal, open:
+# blog-admin/index.html in browser
+                    </pre>
+                    <div style="margin-top: 15px;">
+                        <button onclick="exportAllPosts()" class="btn-primary">📥 Backup All Posts (JSON)</button>
+                    </div>
+                </div>
+
+                <div class="instruction-card">
+                    <h3>✍️ Content Formatting Guide</h3>
+                    <ul>
+                        <li><strong># Heading 1</strong> - Main post title</li>
+                        <li><strong>## Heading 2</strong> - Section headings</li>
+                        <li><strong>### Heading 3</strong> - Subsection headings</li>
+                        <li><strong>**Bold text**</strong> - Bold formatting</li>
+                        <li><strong>*Italic text*</strong> - Italic formatting</li>
+                        <li><strong>- List item</strong> - Bullet points</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Modal -->
+        <div id="output-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Generated Blog Post Code</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="instruction">Copy this code and add it to the <code>blogPosts</code> array in <code>src/data/blogPosts.js</code></p>
+                    <div class="code-output">
+                        <button class="copy-btn" onclick="copyCode()">
+                            <span id="copy-text">Copy Code</span>
+                        </button>
+                        <pre id="generated-code"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" class="modal">
+            <div class="modal-content preview-modal">
+                <div class="modal-header">
+                    <h2>Post Preview</h2>
+                    <button class="close-btn" onclick="closePreview()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="preview-content" class="preview-content">
+                        <!-- Preview will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
